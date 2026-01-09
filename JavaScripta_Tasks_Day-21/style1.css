@@ -1,0 +1,1396 @@
+ #container1 {
+     width: 100%;
+     height: 150px;
+     position: relative;
+     overflow: hidden;
+     margin-top: 40px;
+     border: 1px solid #ccc;
+ }
+
+ #boxsuffix1 {
+     width: 100px;
+     height: 100px;
+     background-color: #f1c40f;
+     position: absolute;
+     top: 25px;
+     left: 0;
+ }
+
+ @keyframes moveRight1 {
+     0% {
+         left: 0;
+     }
+
+     100% {
+         left: calc(100% - 100px);
+     }
+ }
+
+ /* task-2 */
+ #loadingTextsuffix2 {
+     font-size: 24px;
+     font-weight: bold;
+ }
+
+ /* task-3 */
+ #fadeBoxsuffix3 {
+     padding: 20px;
+     background: #eee;
+     width: 250px;
+     opacity: 0;
+     transform: translateY(30px);
+ }
+
+ .showsuffix3 {
+     animation: fadeSlideUp 1s forwards;
+ }
+
+ @keyframes fadeSlideUp {
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+
+ /* task-4 */
+ #boxsuffix4 {
+     width: 80px;
+     height: 80px;
+     background: crimson;
+     margin-top: 20px;
+ }
+
+ @keyframes rotatesuffix4 {
+     from {
+         transform: rotate(0deg);
+     }
+
+     to {
+         transform: rotate(360deg);
+     }
+ }
+
+ .animatesuffix4 {
+     animation: rotatesuffix4 1s linear;
+ }
+
+
+ /* task-5 */
+ #cardsuffix5 {
+     width: 200px;
+     height: 120px;
+     perspective: 1000px;
+ }
+
+ #cardInnersuffix5 {
+     width: 100%;
+     height: 100%;
+     transition: transform 0.6s;
+     transform-style: preserve-3d;
+     position: relative;
+ }
+
+ .flipsuffix5 {
+     transform: rotateY(180deg);
+ }
+
+ #cardFrontsuffix5,
+ #cardBacksuffix5 {
+     position: absolute;
+     width: 100%;
+     height: 100%;
+     backface-visibility: hidden;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     font-weight: bold;
+ }
+
+ #cardFrontsuffix5 {
+     background: #f1c40f;
+ }
+
+ #cardBacksuffix5 {
+     background: #2ecc71;
+     transform: rotateY(180deg);
+ }
+
+ /* ===================== */
+ /* Task-6: Progress Bar */
+ /* ===================== */
+
+
+ #progressContainersuffix6 {
+     width: 300px;
+     height: 20px;
+     background: #ddd;
+ }
+
+ #progressBarsuffix6 {
+     width: 0;
+     height: 100%;
+     background: green;
+     display: block;
+ }
+
+ @keyframes progresssuffix6 {
+     from {
+         width: 0;
+     }
+
+     to {
+         width: 100%;
+     }
+ }
+
+ .animatesuffix6 {
+     animation: progresssuffix6 3s linear forwards;
+ }
+
+
+ /* ===================== */
+ /* Task-7: Bouncing Ball */
+ /* ===================== */
+ #ballsuffix7 {
+     width: 40px;
+     height: 40px;
+     background: red;
+     border-radius: 50%;
+     margin-top: 20px;
+ }
+
+ @keyframes bouncesuffix7 {
+
+     0%,
+     100% {
+         transform: translateY(0);
+     }
+
+     50% {
+         transform: translateY(-100px);
+     }
+ }
+
+ .bouncesuffix7 {
+     animation: bouncesuffix7 1s infinite;
+ }
+
+
+ /* ===================== */
+ /* Task-8: Rotating Loader */
+ /* ===================== */
+ #loadersuffix8 {
+     width: 50px;
+     height: 50px;
+     border: 6px solid #ccc;
+     border-top: 6px solid blue;
+     border-radius: 50%;
+ }
+
+ @keyframes rotatesuffix8 {
+     to {
+         transform: rotate(360deg);
+     }
+ }
+
+ .rotatesuffix8 {
+     animation: rotatesuffix8 1s linear infinite;
+ }
+
+
+ /* ===================== */
+ /* Task-9: Text Color Change */
+ /* ===================== */
+ #textColorsuffix9 {
+     font-size: 22px;
+ }
+
+ @keyframes colorsuffix9 {
+     0% {
+         color: red;
+     }
+
+     50% {
+         color: blue;
+     }
+
+     100% {
+         color: green;
+     }
+ }
+
+ .colorsuffix9 {
+     animation: colorsuffix9 2s infinite;
+ }
+
+
+ /* ===================== */
+ /* Task-10: Pulse Button */
+ /* ===================== */
+ #pulseButtonsuffix10 {
+     padding: 10px 20px;
+     font-size: 16px;
+ }
+
+ @keyframes pulsesuffix10 {
+     0% {
+         transform: scale(1);
+     }
+
+     50% {
+         transform: scale(1.1);
+     }
+
+     100% {
+         transform: scale(1);
+     }
+ }
+
+ .pulsesuffix10 {
+     animation: pulsesuffix10 1.5s infinite;
+ }
+
+ /* ================================ */
+ /* Task-11: Pause animation on hover */
+ /* ================================ */
+ #hoversuffix11 {
+     width: 80px;
+     height: 80px;
+     background: orange;
+ }
+
+ @keyframes movesuffix11 {
+     from {
+         transform: translateX(0);
+     }
+
+     to {
+         transform: translateX(200px);
+     }
+ }
+
+ .movesuffix11 {
+     animation: movesuffix11 2s linear infinite;
+ }
+
+ #hoversuffix11:hover {
+     animation-play-state: paused;
+ }
+
+
+ /* ===================================== */
+ /* Task-12: Change animation speed via JS */
+ /* ===================================== */
+ #speedBoxsuffix12 {
+     width: 80px;
+     height: 80px;
+     background: teal;
+     margin-top: 15px;
+ }
+
+ @keyframes speedsuffix12 {
+     from {
+         transform: rotate(0deg);
+     }
+
+     to {
+         transform: rotate(360deg);
+     }
+ }
+
+ .runsuffix12 {
+     animation: speedsuffix12 3s linear infinite;
+ }
+
+
+ /* ===================================== */
+ /* Task-13: Run animation once on load */
+ /* ===================================== */
+ #oncesuffix13 {
+     width: 100px;
+     height: 50px;
+     background: purple;
+ }
+
+ @keyframes oncesuffix13 {
+     from {
+         opacity: 0;
+     }
+
+     to {
+         opacity: 1;
+     }
+ }
+
+ .playsuffix13 {
+     animation: oncesuffix13 2s forwards;
+ }
+
+
+ /* ===================================== */
+ /* Task-14: Alternate animation direction */
+ /* ===================================== */
+ #alternatesuffix14 {
+     width: 80px;
+     height: 80px;
+     background: brown;
+ }
+
+ @keyframes alternatesuffix14 {
+     from {
+         transform: translateX(0);
+     }
+
+     to {
+         transform: translateX(150px);
+     }
+ }
+
+ .alternatesuffix14run {
+     animation: alternatesuffix14 1.5s linear infinite alternate;
+ }
+
+
+ /* ===================================== */
+ /* Task-15: Animation with delay */
+ /* ===================================== */
+ #delaysuffix15 {
+     width: 80px;
+     height: 80px;
+     background: navy;
+ }
+
+ @keyframes delaysuffix15 {
+     from {
+         transform: scale(0.5);
+     }
+
+     to {
+         transform: scale(1);
+     }
+ }
+
+ .delaysuffix15run {
+     animation: delaysuffix15 1.5s ease forwards;
+     animation-delay: 2s;
+ }
+
+ /* ===================================== */
+ /* Task-16: Add / Remove class animation */
+ /* ===================================== */
+ #boxsuffix16 {
+     width: 80px;
+     height: 80px;
+     background: coral;
+     margin-top: 10px;
+ }
+
+ @keyframes animatesuffix16 {
+     from {
+         transform: scale(1);
+     }
+
+     to {
+         transform: scale(1.3);
+     }
+ }
+
+ .animatesuffix16 {
+     animation: animatesuffix16 0.6s ease;
+ }
+
+
+ /* ===================================== */
+ /* Task-17: Hover scale + rotate */
+ /* ===================================== */
+ #hoversuffix17 {
+     width: 120px;
+     height: 60px;
+     background: lightblue;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     transition: transform 0.5s ease;
+ }
+
+ #hoversuffix17:hover {
+     transform: scale(1.2) rotate(10deg);
+ }
+
+
+ /* ===================================== */
+ /* Task-18: Typing text effect */
+ /* ===================================== */
+ #typingsuffix18 {
+     font-size: 22px;
+     width: 18ch;
+     white-space: nowrap;
+     overflow: hidden;
+     border-right: 2px solid black;
+     animation: typingsuffix18 3s steps(18) infinite,
+         cursorsuffix18 0.7s step-end infinite;
+ }
+
+ @keyframes typingsuffix18 {
+     from {
+         width: 0;
+     }
+
+     to {
+         width: 18ch;
+     }
+ }
+
+ @keyframes cursorsuffix18 {
+     50% {
+         border-color: transparent;
+     }
+ }
+
+
+ /* ===================================== */
+ /* Task-19: Animated gradient background */
+ /* ===================================== */
+ #gradientsuffix19 {
+     width: 200px;
+     height: 100px;
+     margin-top: 10px;
+     background: linear-gradient(270deg, red, blue, green);
+     background-size: 600% 600%;
+ }
+
+ @keyframes gradientsuffix19 {
+     0% {
+         background-position: 0% 50%;
+     }
+
+     50% {
+         background-position: 100% 50%;
+     }
+
+     100% {
+         background-position: 0% 50%;
+     }
+ }
+
+ .gradientsuffix19run {
+     animation: gradientsuffix19 4s ease infinite;
+ }
+
+
+ /* ===================================== */
+ /* Task-20: Shake animation */
+ /* ===================================== */
+ #shakesuffix20 {
+     width: 80px;
+     height: 80px;
+     background: tomato;
+     margin-top: 10px;
+ }
+
+ @keyframes shakesuffix20 {
+     0% {
+         transform: translateX(0);
+     }
+
+     25% {
+         transform: translateX(-5px);
+     }
+
+     50% {
+         transform: translateX(5px);
+     }
+
+     75% {
+         transform: translateX(-5px);
+     }
+
+     100% {
+         transform: translateX(0);
+     }
+ }
+
+ .shakesuffix20run {
+     animation: shakesuffix20 0.4s;
+ }
+
+ /* =============================== */
+ /* Task-21: Stop / Restart Animation */
+ /* =============================== */
+ #boxsuffix21 {
+     width: 80px;
+     height: 80px;
+     background: red;
+ }
+
+ @keyframes runsuffix21 {
+     from {
+         transform: translateX(0);
+     }
+
+     to {
+         transform: translateX(200px);
+     }
+ }
+
+ .runsuffix21 {
+     animation: runsuffix21 2s linear infinite;
+ }
+
+
+ /* =============================== */
+ /* Task-22: Fill Bar 0% to 100% */
+ /* =============================== */
+ #barsuffix22 {
+     width: 300px;
+     height: 20px;
+     background: #ccc;
+ }
+
+ #fillsuffix22 {
+     height: 100%;
+     width: 0;
+     background: green;
+ }
+
+ @keyframes fillsuffix22 {
+     to {
+         width: 100%;
+     }
+ }
+
+ .fillsuffix22run {
+     animation: fillsuffix22 3s forwards;
+ }
+
+
+ /* =============================== */
+ /* Task-23: Multiple Delays */
+ /* =============================== */
+ .boxesuffix23 {
+     width: 50px;
+     height: 50px;
+     background: blue;
+     margin: 5px;
+ }
+
+ @keyframes runsuffix23 {
+     from {
+         transform: translateY(0);
+     }
+
+     to {
+         transform: translateY(-40px);
+     }
+ }
+
+ .runsuffix23 {
+     animation: runsuffix23 1s infinite alternate;
+ }
+
+ .delay1suffix23 {
+     animation-delay: 0.3s;
+ }
+
+ .delay2suffix23 {
+     animation-delay: 0.6s;
+ }
+
+
+ /* =============================== */
+ /* Task-24: animation-fill-mode */
+ /* =============================== */
+ #fillsuffix24 {
+     width: 100px;
+     height: 50px;
+     background: purple;
+ }
+
+ @keyframes runsuffix24 {
+     from {
+         opacity: 0;
+     }
+
+     to {
+         opacity: 1;
+     }
+ }
+
+ .runsuffix24 {
+     animation: runsuffix24 2s forwards;
+ }
+
+
+ /* =============================== */
+ /* Task-25: Opacity + Position */
+ /* =============================== */
+ #movesuffix25 {
+     width: 80px;
+     height: 80px;
+     background: orange;
+ }
+
+ @keyframes runsuffix25 {
+     from {
+         opacity: 0;
+         transform: translateY(40px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ .runsuffix25 {
+     animation: runsuffix25 1.5s ease forwards;
+ }
+
+
+ /* =============================== */
+ /* Task-26: Responsive Layout */
+ /* =============================== */
+ #layoutsuffix26 {
+     display: flex;
+ }
+
+ .colsuffix26 {
+     flex: 1;
+     padding: 10px;
+     background: #ddd;
+ }
+
+ @media (max-width: 768px) {
+     #layoutsuffix26 {
+         flex-direction: column;
+     }
+ }
+
+ @media (min-width: 1024px) {
+     #layoutsuffix26 {
+         gap: 20px;
+     }
+ }
+
+
+ /* =============================== */
+ /* Task-27: Animation by Screen */
+ /* =============================== */
+ #screensuffix27 {
+     width: 80px;
+     height: 80px;
+     background: teal;
+ }
+
+ @keyframes runsuffix27 {
+     to {
+         transform: rotate(360deg);
+     }
+ }
+
+ .runsuffix27 {
+     animation: runsuffix27 2s linear infinite;
+ }
+
+ @media (max-width: 600px) {
+     .runsuffix27 {
+         animation-direction: reverse;
+     }
+ }
+
+
+ /* =============================== */
+ /* Task-28: Disable Animation <600px */
+ /* =============================== */
+ #disablesuffix28 {
+     width: 80px;
+     height: 80px;
+     background: brown;
+ }
+
+ @keyframes runsuffix28 {
+     to {
+         transform: scale(1.3);
+     }
+ }
+
+ .runsuffix28 {
+     animation: runsuffix28 1s infinite alternate;
+ }
+
+ @media (max-width: 600px) {
+     .runsuffix28 {
+         animation: none;
+     }
+ }
+
+
+ /* =============================== */
+ /* Task-29: Animated Navbar */
+ /* =============================== */
+ #navsuffix29 {
+     overflow: hidden;
+     transition: height 0.3s ease;
+ }
+
+
+ #navsuffix29 a {
+     display: block;
+     padding: 10px;
+ }
+
+
+ .opensuffix29 {
+     max-height: 500px;
+     /* large enough to show all links */
+ }
+
+
+
+ /* =============================== */
+ /* Task-30: Duration by Screen */
+ /* =============================== */
+ #durationsuffix30 {
+     width: 80px;
+     height: 80px;
+     background: navy;
+ }
+
+ @keyframes runsuffix30 {
+     to {
+         transform: translateX(150px);
+     }
+ }
+
+ .runsuffix30 {
+     animation: runsuffix30 3s infinite alternate;
+ }
+
+ @media (max-width: 600px) {
+     .runsuffix30 {
+         animation-duration: 1s;
+     }
+ }
+
+ /* ======================================= */
+ /* Task-31: Responsive cards with hover */
+ /* ======================================= */
+ #cardsuffix31 {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+     gap: 15px;
+ }
+
+ .cardItemsuffix31 {
+     padding: 30px;
+     background: #eee;
+     transition: transform 0.4s, box-shadow 0.4s;
+ }
+
+ .cardItemsuffix31:hover {
+     transform: translateY(-10px);
+     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+ }
+
+
+ /* ======================================= */
+ /* Task-32: Grid → Flex */
+ /* ======================================= */
+ #layoutsuffix32 {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+ }
+
+ @media (max-width: 700px) {
+     #layoutsuffix32 {
+         display: flex;
+         flex-direction: column;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-33: Mobile Sidebar */
+ /* ======================================= */
+
+ @media (max-width: 768px) {
+     #sidebarsuffix33 {
+         left: -200px;
+         transition: left 0.5s;
+     }
+
+     #sidebarsuffix33.opensuffix33 {
+         left: 0;
+     }
+ }
+
+ /* hide on desktop */
+ @media (min-width: 769px) {
+     #sidebarsuffix33 {
+         display: none;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-34: Layout Reflow Animation */
+ /* ======================================= */
+ #reflowsuffix34 {
+     display: flex;
+     gap: 10px;
+     transition: all 0.5s;
+ }
+
+ .boxsuffix34 {
+     width: 80px;
+     height: 80px;
+     background: steelblue;
+ }
+
+ @media (max-width: 600px) {
+     #reflowsuffix34 {
+         flex-direction: column;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-35: Image Gallery Hover Zoom */
+ /* ======================================= */
+ #gallerysuffix35 {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+     gap: 10px;
+ }
+
+ .imgsufffix35 {
+     width: 100%;
+     transition: transform 0.4s;
+ }
+
+ .imgsufffix35:hover {
+     transform: scale(1.1);
+ }
+
+
+ /* ======================================= */
+ /* Task-36: Direction by Screen */
+ /* ======================================= */
+ #directionsuffix36 {
+     width: 80px;
+     height: 80px;
+     background: orange;
+ }
+
+ @keyframes runsuffix36 {
+     to {
+         transform: translateX(150px);
+     }
+ }
+
+ .runsuffix36 {
+     animation: runsuffix36 2s infinite alternate;
+ }
+
+ @media (max-width: 600px) {
+     .runsuffix36 {
+         animation-direction: reverse;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-37: Text animation per device */
+ /* ======================================= */
+ @keyframes textsuffix37desktop {
+     to {
+         letter-spacing: 5px;
+     }
+ }
+
+ @keyframes textsuffix37mobile {
+     to {
+         opacity: 0.5;
+     }
+ }
+
+ .runsuffix37 {
+     animation: textsuffix37desktop 1.5s infinite alternate;
+ }
+
+ @media (max-width: 600px) {
+     .runsuffix37 {
+         animation: textsuffix37mobile 1.5s infinite alternate;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-38: Responsive Banner */
+ /* ======================================= */
+ #bannerTextsuffix38 {
+     color: white;
+     font-size: 24px;
+     opacity: 0;
+     /* start hidden */
+     transform: translateY(20px);
+     /* start slightly lower */
+ }
+
+ @keyframes runsuffix38 {
+     to {
+         opacity: 1;
+         transform: translateY(0);
+         /* move into place */
+     }
+ }
+
+ .runsuffix38 {
+     animation: runsuffix38 2s ease forwards;
+     /* keep final state */
+ }
+
+
+
+ /* ======================================= */
+ /* Task-39: Reduce motion */
+ /* ======================================= */
+ #motionsuffix39 {
+     width: 80px;
+     height: 80px;
+     background: crimson;
+ }
+
+ @keyframes runsuffix39 {
+     to {
+         transform: translateX(200px);
+     }
+ }
+
+ .runsuffix39 {
+     animation: runsuffix39 2s infinite alternate;
+ }
+
+ @media (max-width: 600px) {
+     .runsuffix39 {
+         animation-duration: 6s;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-40: Button hover per device */
+ /* ======================================= */
+ #btnsuffix40 {
+     padding: 12px 24px;
+     font-size: 16px;
+     transition: transform 0.3s;
+ }
+
+ #btnsuffix40:hover {
+     transform: scale(1.2);
+ }
+
+ @media (max-width: 600px) {
+     #btnsuffix40:hover {
+         transform: rotate(10deg);
+     }
+ }
+
+ /* ======================================= */
+ /* Task-41: Animate height changes */
+ /* ======================================= */
+ #heightsuffix41 {
+     width: 100px;
+     height: 50px;
+     background: teal;
+     transition: height 0.5s ease;
+ }
+
+ @media (min-width: 768px) {
+     #heightsuffix41 {
+         height: 150px;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-42: Responsive modal animation */
+ /* ======================================= */
+ /* ---------- Button ---------- */
+ .open-btn42 {
+     padding: 12px 24px;
+     font-size: 16px;
+     cursor: pointer;
+     background: #222;
+     color: #fff;
+     border: none;
+     border-radius: 6px;
+ }
+
+ /* ---------- Overlay ---------- */
+ .modal-overlay42 {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: rgba(0, 0, 0, 0.6);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     opacity: 0;
+     pointer-events: none;
+     transition: opacity 0.4s ease;
+ }
+
+ /* ---------- Modal Box ---------- */
+ .modal42 {
+     background: #fff;
+     width: 90%;
+     max-width: 420px;
+     padding: 20px;
+     border-radius: 10px;
+     transform: scale(0.7);
+     transition: transform 0.4s ease;
+     position: relative;
+ }
+
+ /* ---------- Active State ---------- */
+ .modal-overlay42.active42 {
+     opacity: 1;
+     pointer-events: auto;
+ }
+
+ .modal-overlay42.active42 .modal42 {
+     transform: scale(1);
+ }
+
+ /* ---------- Modal Content ---------- */
+ .title42 {
+     font-size: 22px;
+     margin-bottom: 10px;
+ }
+
+ .desc42 {
+     font-size: 15px;
+     margin-bottom: 20px;
+     color: #555;
+ }
+
+ /* ---------- Close Button ---------- */
+ .close-btn42 {
+     position: absolute;
+     top: 12px;
+     right: 14px;
+     font-size: 18px;
+     background: none;
+     border: none;
+     cursor: pointer;
+ }
+
+ /* ---------- Responsive ---------- */
+ @media (max-width: 480px) {
+     .modal42 {
+         padding: 16px;
+     }
+
+     .title42 {
+         font-size: 18px;
+     }
+ }
+
+
+
+ /* ======================================= */
+ /* Task-43: Change timing function */
+ #timingsuffix43 {
+     width: 200px;
+     height: 200px;
+     background: crimson;
+     margin: 20px 0;
+     opacity: 0;
+     transform: translateY(40px);
+ }
+
+ /* Default animation */
+ .runsuffix43 {
+     animation: animsuffix43 1s forwards;
+     animation-timing-function: ease-out;
+ }
+
+ /* Mobile timing change */
+ @media (max-width: 768px) {
+     .runsuffix43 {
+         animation-timing-function: linear;
+     }
+ }
+
+ /* Animation keyframes */
+ @keyframes animsuffix43 {
+     from {
+         opacity: 0;
+         transform: translateY(40px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ /* ======================================= */
+ /* ---------- Footer Wrapper ---------- */
+ .footer44 {
+     background: #111;
+     color: #fff;
+     padding: 40px 20px;
+ }
+
+ /* ---------- Footer Container ---------- */
+ .footer-container44 {
+     max-width: 1100px;
+     margin: auto;
+     display: flex;
+     justify-content: space-between;
+     flex-wrap: wrap;
+     gap: 30px;
+ }
+
+ /* ---------- Footer Section ---------- */
+ .footer-section44 {
+     flex: 1;
+     min-width: 200px;
+ }
+
+ .footer-title44 {
+     font-size: 18px;
+     margin-bottom: 15px;
+ }
+
+ /* ---------- Footer Links ---------- */
+ .footer-links44 {
+     list-style: none;
+     padding: 0;
+ }
+
+ .footer-links44 li {
+     margin-bottom: 10px;
+ }
+
+ .footer-link44 {
+     color: #bbb;
+     text-decoration: none;
+     position: relative;
+     transition: color 0.3s ease;
+ }
+
+ /* underline animation */
+ .footer-link44::after {
+     content: "";
+     position: absolute;
+     left: 0;
+     bottom: -4px;
+     width: 0;
+     height: 2px;
+     background: #00ff99;
+     transition: width 0.3s ease;
+ }
+
+ .footer-link44:hover {
+     color: #fff;
+ }
+
+ .footer-link44:hover::after {
+     width: 100%;
+ }
+
+ /* ---------- Bottom Text ---------- */
+ .footer-bottom44 {
+     text-align: center;
+     margin-top: 30px;
+     font-size: 14px;
+     color: #888;
+ }
+
+ /* ---------- Responsive ---------- */
+ @media (max-width: 768px) {
+     .footer-container44 {
+         flex-direction: column;
+         text-align: center;
+     }
+ }
+
+ /* ======================================= */
+ /* Task-44: Responsive footer animated links */
+ /* ======================================= */
+ #footersuffix44 {
+     display: flex;
+     justify-content: space-around;
+     background: #333;
+     color: white;
+     padding: 10px;
+ }
+
+ #footersuffix44 a {
+     text-decoration: none;
+     color: white;
+     transition: transform 0.3s;
+ }
+
+ #footersuffix44 a:hover {
+     transform: scale(1.2);
+ }
+
+ @media (max-width: 600px) {
+     #footersuffix44 {
+         flex-direction: column;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-45: Menu animation per screen */
+ /* ======================================= */
+ .menu45 {
+     display: flex;
+     gap: 20px;
+     background: #111;
+     padding: 15px;
+ }
+
+ .menu-item45 {
+     color: #fff;
+     opacity: 0;
+ }
+
+ @media (max-width: 768px) {
+     .menu45 {
+         flex-direction: column;
+     }
+ }
+
+ /* ======================================= */
+ /* Task-46: Scroll-triggered animation */
+ /* ======================================= */
+ .section46 {
+     height: 100vh;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+ }
+
+ .box46 {
+     width: 200px;
+     height: 200px;
+     background: teal;
+     opacity: 0;
+     transform: scale(0.7);
+     transition: 0.6s ease;
+ }
+
+
+ /* ======================================= */
+ /* Task-47: Combine transition + keyframes */
+ /* ======================================= */
+ .card47 {
+     width: 250px;
+     margin: 40px auto;
+     padding: 20px;
+     background: #333;
+     color: #fff;
+     opacity: 0;
+     transform: translateY(30px);
+     transition: transform 0.3s ease, background 0.3s ease;
+ }
+
+ /* ======================================= */
+ /* Task-48: Dashboard cards animation */
+ /* ======================================= */
+ .dashboard48 {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+     gap: 20px;
+     padding: 20px;
+ }
+
+ .card48 {
+     background: #1e1e1e;
+     color: white;
+     padding: 25px;
+     border-radius: 10px;
+     opacity: 0;
+     transform: translateY(20px);
+ }
+
+ /* ======================================= */
+ /* Task-49: Enable animation only on desktop */
+ /* ======================================= */
+ #desktoponlysuffix49 {
+     width: 80px;
+     height: 80px;
+     background: green;
+ }
+
+ @keyframes runsuffix49 {
+     to {
+         transform: translateX(200px);
+     }
+ }
+
+ .runsuffix49 {
+     animation: runsuffix49 2s infinite alternate;
+ }
+
+ @media (max-width: 768px) {
+     .runsuffix49 {
+         animation: none;
+     }
+ }
+
+
+ /* ======================================= */
+ /* Task-50: Fully responsive adaptive animation */
+ /* ======================================= */
+ #adaptivesuffix50 {
+     display: flex;
+     gap: 10px;
+     flex-wrap: wrap;
+ }
+
+ .adaptiveItemsuffix50 {
+     background: coral;
+     width: 100px;
+     height: 100px;
+ }
+
+ @keyframes runsuffix50 {
+     0% {
+         transform: scale(1);
+     }
+
+     50% {
+         transform: scale(1.2);
+     }
+
+     100% {
+         transform: scale(1);
+     }
+ }
+
+ .runsuffix50 {
+     animation: runsuffix50 2s infinite;
+ }
+
+ @media (max-width: 600px) {
+     .runsuffix50 {
+         animation-duration: 4s;
+     }
+ }
+
+ @media (min-width: 1200px) {
+     .runsuffix50 {
+         animation-duration: 1.2s;
+     }
+ }

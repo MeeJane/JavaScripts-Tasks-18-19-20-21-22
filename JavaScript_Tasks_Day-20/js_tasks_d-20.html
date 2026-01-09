@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks Day-20</title>
+</head>
+
+<body>
+    <!-- Task-1 -->
+    <h4>1.Create a webpage and display a random quote when it loads.</h4>
+    <div id="quoteBoxsuffix1" style="text-align:center; margin-top:100px; font-size:22px;">
+        Loading quote...
+    </div>
+
+    <script>
+        const quotessuffix1 = [
+            "Believe in yourself.",
+            "Success comes to those who work hard.",
+            "Dream big and dare to fail.",
+            "Every moment is a fresh beginning.",
+            "Stay positive, work hard, make it happen."
+        ];
+
+        function showRandomQuotesuffix1() {
+            const randomIndex1 = Math.floor(Math.random() * quotessuffix1.length);
+            document.getElementById("quoteBoxsuffix1").innerText = quotessuffix1[randomIndex1];
+        }
+
+        // Show quote when page loads
+        showRandomQuotesuffix1();
+    </script>
+
+    <hr>
+    <!-- Task-2 -->
+    <h4>2.Create a button that changes the text color of the clicked element only.</h4>
+    <p id="textsuffix2">Click the button to change only my color</p>
+
+    <button onclick="changeColorsuffix2(this)">Change My Text Color</button>
+
+    <script>
+        function changeColorsuffix2(buttonsuffix2) {
+            const textsuffix2 = document.getElementById("textsuffix2");
+            textsuffix2.style.color = "red";
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-3 -->
+    <h4>3.Create an input field and show the number of times it was clicked.</h4>
+    <input type="text" id="inputsuffix3" placeholder="Click me">
+    <p id="countsuffix3">Clicked: 0 times</p>
+
+    <script>
+        let clickCountsuffix3 = 0;
+
+        document.getElementById("inputsuffix3").addEventListener("click", function () {
+            clickCountsuffix3++;
+            document.getElementById("countsuffix3").innerText =
+                "Clicked: " + clickCountsuffix3 + " times";
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task- 4-->
+    <h4>4.Display the current hour using JavaScript.</h4>
+    <p id="hoursuffix4"></p>
+
+    <script>
+        const currentsuffix4 = new Date();
+        const hoursuffix4 = currentsuffix4.getHours();
+
+        document.getElementById("hoursuffix4").innerText =
+            "Current Hour: " + hoursuffix4;
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-5 -->
+    <h4>5.Create a paragraph and toggle its text decoration (underline / none).</h4>
+    <p id="parasuffix5">Click the button to underline me</p>
+
+    <button onclick="toggleDecorationsuffix5()">Toggle Underline</button>
+
+    <script>
+        function toggleDecorationsuffix5() {
+            const parasuffix5 = document.getElementById("parasuffix5");
+
+            if (parasuffix5.style.textDecoration === "underline") {
+                parasuffix5.style.textDecoration = "none";
+            } else {
+                parasuffix5.style.textDecoration = "underline";
+            }
+        }
+    </script>
+
+
+    <hr>
+
+    <!-- Task-6 -->
+    <h4>6.Create a button that changes the background color of the last section.</h4>
+    <section>Section 1</section>
+    <section id="lastsectionsuffix6" style="padding:20px; margin-top:10px;">
+        Last Section
+    </section>
+
+    <button onclick="changeBgSuffix6()">Change Last Section Color</button>
+
+    <script>
+        function changeBgSuffix6() {
+            document.getElementById("lastsectionsuffix6").style.backgroundColor = "lightblue";
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-7 -->
+    <h4>7.Display the total number of paragraphs on the page.</h4>
+    <p>Paragraph One</p>
+    <p>Paragraph Two</p>
+    <p>Paragraph Three</p>
+
+    <p id="paracountsuffix7"></p>
+
+    <script>
+        const totalParasuffix7 = document.getElementsByTagName("p").length;
+        document.getElementById("paracountsuffix7").innerText =
+            "Total Paragraphs: " + totalParasuffix7;
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-8 -->
+    <h4>8.Create an input field and show its value length in real time.</h4>
+    <input type="text" id="inputsuffix8" oninput="showLengthsuffix8()" placeholder="Type here">
+    <p id="lengthsuffix8">Length: 0</p>
+
+    <script>
+        function showLengthsuffix8() {
+            const valuesuffix8 = document.getElementById("inputsuffix8").value;
+            document.getElementById("lengthsuffix8").innerText =
+                "Length: " + valuesuffix8.length;
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-9 -->
+    <h4>9.Create a button that hides the last list item.</h4>
+    <ul id="listsuffix9">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ul>
+
+    <button onclick="hideLastItemsuffix9()">Hide Last Item</button>
+
+    <script>
+        function hideLastItemsuffix9() {
+            const listsuffix9 = document.getElementById("listsuffix9");
+            listsuffix9.lastElementChild.style.display = "none";
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-10 -->
+    <h4>10.Display the browser window width dynamically.</h4>
+    <p id="widthsuffix10"></p>
+
+    <script>
+        function showWidthsuffix10() {
+            document.getElementById("widthsuffix10").innerText =
+                "Window Width: " + window.innerWidth + "px";
+        }
+
+        window.addEventListener("resize", showWidthsuffix10);
+        showWidthsuffix10();
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-11 -->
+    <h4>11.Create a paragraph and change its line height using JavaScript.</h4>
+    <p id="parasuffix11">This paragraph line height will change.</p>
+
+    <button onclick="changeLineHeightsuffix11()">Change Line Height</button>
+
+    <script>
+        function changeLineHeightsuffix11() {
+            document.getElementById("parasuffix11").style.lineHeight = "2.5";
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-12 -->
+    <h4>12.Create an input field and show a message when the user presses a number key.</h4>
+    <input type="text" id="inputsuffix12" placeholder="Press any key">
+    <p id="messagesuffix12"></p>
+
+    <script>
+        document.getElementById("inputsuffix12").addEventListener("keydown", function (eventsuffix12) {
+            if (eventsuffix12.key >= "0" && eventsuffix12.key <= "9") {
+                document.getElementById("messagesuffix12").innerText =
+                    "Number key pressed!";
+            }
+        });
+    </script>
+
+
+    <hr>
+
+    <!-- Task-13 -->
+    <h4>13.Create a button that changes the font style of all links.</h4>
+    <a href="#">Link One</a><br>
+    <a href="#">Link Two</a><br>
+
+    <button onclick="changeLinkFontsuffix13()">Change Link Font Style</button>
+
+    <script>
+        function changeLinkFontsuffix13() {
+            const linkssuffix13 = document.getElementsByTagName("a");
+            for (let i = 0; i < linkssuffix13.length; i++) {
+                linkssuffix13[i].style.fontStyle = "italic";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task- 14-->
+    <h4>14.Display the number of radio buttons on the page.</h4>
+    <input type="radio" name="options"> Option 1
+    <input type="radio" name="options"> Option 2
+    <input type="radio" name="options"> Option 3
+
+    <p id="radiosuffix14"></p>
+
+    <script>
+        const radioCountsuffix14 = document.querySelectorAll('input[type="radio"]').length;
+        document.getElementById("radiosuffix14").innerText =
+            "Total Radio Buttons: " + radioCountsuffix14;
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-15 -->
+    <h4>15.Create a button that toggles visibility of a footer.</h4>
+    <footer id="footersuffix15" style="background:#ddd; padding:15px;">
+        This is the footer
+    </footer>
+
+    <button onclick="toggleFootersuffix15()">Toggle Footer</button>
+
+    <script>
+        function toggleFootersuffix15() {
+            const footersuffix15 = document.getElementById("footersuffix15");
+
+            if (footersuffix15.style.display === "none") {
+                footersuffix15.style.display = "block";
+            } else {
+                footersuffix15.style.display = "none";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-16 -->
+    <h4>16.Create a simple form and disable submission using JavaScript.</h4>
+    <form id="formsuffix16">
+        <input type="text" placeholder="Enter name">
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="messagesuffix16"></p>
+
+    <script>
+        document.getElementById("formsuffix16").addEventListener("submit", function (eventsuffix16) {
+            eventsuffix16.preventDefault();
+            document.getElementById("messagesuffix16").innerText =
+                "Form submission is disabled!";
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-17 -->
+    <h4>17.Create a div and change its border color randomly.</h4>
+    <div id="divsuffix17" style="width:200px; height:100px; border:3px solid black;">
+        Random Border Color
+    </div>
+
+    <button onclick="changeBordersuffix17()">Change Border Color</button>
+
+    <script>
+        function changeBordersuffix17() {
+            const colorssuffix17 = ["red", "green", "blue", "purple", "orange"];
+            const randomIndexsuffix17 = Math.floor(Math.random() * colorssuffix17.length);
+            document.getElementById("divsuffix17").style.borderColor =
+                colorssuffix17[randomIndexsuffix17];
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-18 -->
+    <h4>18.Display the current protocol (http / https) on the page.</h4>
+    <p id="protocolsuffix18"></p>
+
+    <script>
+        document.getElementById("protocolsuffix18").innerText =
+            "Current Protocol: " + window.location.protocol;
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-19 -->
+    <h4>19.Create a button that clears all textareas.</h4>
+    <textarea>Text area 1</textarea>
+    <textarea>Text area 2</textarea>
+
+    <button onclick="clearTextareassuffix19()">Clear All Textareas</button>
+
+    <script>
+        function clearTextareassuffix19() {
+            const textareassuffix19 = document.getElementsByTagName("textarea");
+            for (let i = 0; i < textareassuffix19.length; i++) {
+                textareassuffix19[i].value = "";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-20 -->
+    <h4>20.Create a paragraph and change its text transform using JavaScript.</h4>
+    <p id="parasuffix20">this text will change</p>
+
+    <button onclick="changeTextTransformsuffix20()">Change Text Transform</button>
+
+    <script>
+        function changeTextTransformsuffix20() {
+            document.getElementById("parasuffix20").style.textTransform = "uppercase";
+        }
+    </script>
+
+
+    <hr>
+
+    <!-- Task-21 -->
+    <h4>21.Create a button that changes the background color of the header.</h4>
+    <header id="headersuffix21" style="padding:15px; background:#eee;">
+        Header Section
+    </header>
+
+    <button onclick="changeHeaderBgsuffix21()">Change Header Color</button>
+
+    <script>
+        function changeHeaderBgsuffix21() {
+            document.getElementById("headersuffix21").style.backgroundColor = "lightgreen";
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-22 -->
+    <h4>22.Display the total number of list items present on the page.</h4>
+    <ul>
+        <li>Item One</li>
+        <li>Item Two</li>
+        <li>Item Three</li>
+    </ul>
+
+    <p id="listcountsuffix22"></p>
+
+    <script>
+        const listItemsuffix22 = document.getElementsByTagName("li").length;
+        document.getElementById("listcountsuffix22").innerText =
+            "Total List Items: " + listItemsuffix22;
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-23 -->
+    <h4>23.Create an input field and show a message when Caps Lock is on.</h4>
+    <input type="text" id="inputsuffix23" placeholder="Type here">
+    <p id="capsmessagesuffix23"></p>
+
+    <script>
+        document.getElementById("inputsuffix23").addEventListener("keyup", function (eventsuffix23) {
+            if (eventsuffix23.getModifierState("CapsLock")) {
+                document.getElementById("capsmessagesuffix23").innerText =
+                    "Caps Lock is ON";
+            } else {
+                document.getElementById("capsmessagesuffix23").innerText = "";
+            }
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-24-->
+    <h4>24.Create a button that hides all buttons on the page.</h4>
+    <button>Button 1</button>
+    <button>Button 2</button>
+
+    <button onclick="hideAllButtonssuffix24()">Hide All Buttons</button>
+
+    <script>
+        function hideAllButtonssuffix24() {
+            const buttonssuffix24 = document.getElementsByTagName("button");
+            for (let i = 0; i < buttonssuffix24.length; i++) {
+                buttonssuffix24[i].style.display = "none";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-25 -->
+    <h4>25.Display a message when the user double-clicks anywhere on the page.</h4>
+    <p id="dblclickmessagesuffix25"></p>
+
+    <script>
+        document.addEventListener("dblclick", function () {
+            document.getElementById("dblclickmessagesuffix25").innerText =
+                "You double-clicked on the page!";
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-26 -->
+    <h4>26.Validate input to allow only lowercase letters.</h4>
+    <input type="text" id="inputsuffix26" placeholder="Only lowercase letters">
+    <p id="errorsuffix26"></p>
+
+    <script>
+        document.getElementById("inputsuffix26").addEventListener("input", function () {
+            const valuesuffix26 = this.value;
+            const filteredSuffix26 = valuesuffix26.replace(/[^a-z]/g, "");
+            this.value = filteredSuffix26;
+
+            document.getElementById("errorsuffix26").innerText =
+                valuesuffix26 !== filteredSuffix26 ? "Only lowercase letters allowed!" : "";
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-27 -->
+    <h4>27.Create a button that saves text input into localStorage.</h4>
+    <input type="text" id="inputsuffix27" placeholder="Enter text">
+    <button onclick="saveToLocalsuffix27()">Save Text</button>
+    <p id="displaysuffix27"></p>
+
+    <script>
+        function saveToLocalsuffix27() {
+            const textsuffix27 = document.getElementById("inputsuffix27").value;
+            localStorage.setItem("savedTextsuffix27", textsuffix27);
+            document.getElementById("displaysuffix27").innerText =
+                "Saved Text: " + textsuffix27;
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-28 -->
+    <h4>28.Display the total number of visible elements on the page.</h4>
+    <p id="visiblecountsuffix28"></p>
+
+    <script>
+        const allElementssuffix28 = document.querySelectorAll("*");
+        let visibleCountsuffix28 = 0;
+
+        allElementssuffix28.forEach(function (elemsuffix28) {
+            if (elemsuffix28.offsetParent !== null) {
+                visibleCountsuffix28++;
+            }
+        });
+
+        document.getElementById("visiblecountsuffix28").innerText =
+            "Visible Elements: " + visibleCountsuffix28;
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-29 -->
+    <h4>29.Create a button that toggles outline style of all inputs.</h4>
+    <input type="text" placeholder="Input 1">
+    <input type="text" placeholder="Input 2">
+
+    <button onclick="toggleOutlinesuffix29()">Toggle Input Outline</button>
+
+    <script>
+        let outlinesuffix29 = false;
+
+        function toggleOutlinesuffix29() {
+            const inputssuffix29 = document.getElementsByTagName("input");
+            outlinesuffix29 = !outlinesuffix29;
+
+            for (let i = 0; i < inputssuffix29.length; i++) {
+                inputssuffix29[i].style.outline =
+                    outlinesuffix29 ? "2px dashed red" : "none";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-30 -->
+    <h4>30.Store and display the number of page visits using localStorage.</h4>
+    <p id="visitsuffix30"></p>
+
+    <script>
+        let visitCountsuffix30 = localStorage.getItem("pageVisitsuffix30");
+
+        if (visitCountsuffix30 === null) {
+            visitCountsuffix30 = 1;
+        } else {
+            visitCountsuffix30 = Number(visitCountsuffix30) + 1;
+        }
+
+        localStorage.setItem("pageVisitsuffix30", visitCountsuffix30);
+
+        document.getElementById("visitsuffix30").innerText =
+            "Page Visits: " + visitCountsuffix30;
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-31 -->
+    <h4>31.Create a button that removes duplicate values from a list.</h4>
+    <ul id="listsuffix31">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Apple</li>
+        <li>Orange</li>
+    </ul>
+
+    <button onclick="removeDuplicatesuffix31()">Remove Duplicates</button>
+
+    <script>
+        function removeDuplicatesuffix31() {
+            const listsuffix31 = document.getElementById("listsuffix31");
+            const items = Array.from(listsuffix31.getElementsByTagName("li"));
+            const seen = new Set();
+
+            items.forEach(function (item) {
+                if (seen.has(item.innerText)) {
+                    item.remove();
+                } else {
+                    seen.add(item.innerText);
+                }
+            });
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-32 -->
+    <h4>32.Validate that the entered year is a leap year.</h4>
+    <input type="number" id="yearinputsuffix32" placeholder="Enter year">
+    <button onclick="checkLeapYearsuffix32()">Check Leap Year</button>
+    <p id="leapmessagesuffix32"></p>
+
+    <script>
+        function checkLeapYearsuffix32() {
+            const yearsuffix32 = Number(document.getElementById("yearinputsuffix32").value);
+            let message = "";
+
+            if ((yearsuffix32 % 4 === 0 && yearsuffix32 % 100 !== 0) || (yearsuffix32 % 400 === 0)) {
+                message = yearsuffix32 + " is a Leap Year.";
+            } else {
+                message = yearsuffix32 + " is NOT a Leap Year.";
+            }
+
+            document.getElementById("leapmessagesuffix32").innerText = message;
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-33 -->
+    <h4>33.Create a button that switches between two CSS stylesheets.</h4>
+    <link id="mystylesheetsuffix33" rel="stylesheet" href="style1.css">
+    <button onclick="switchStylesheetsuffix33()">Switch Stylesheet</button>
+
+    <script>
+        function switchStylesheetsuffix33() {
+            const linkElem = document.getElementById("mystylesheetsuffix33");
+            linkElem.href = linkElem.href.includes("style1.css") ? "style2.css" : "style1.css";
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-34-->
+    <h4>34.Display a message when the page visibility changes.</h4>
+    <p id="visibilitymessagesuffix34"></p>
+
+    <script>
+        document.addEventListener("visibilitychange", function () {
+            const msg = document.hidden ? "Page is hidden" : "Page is visible";
+            document.getElementById("visibilitymessagesuffix34").innerText = msg;
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-35 -->
+    <h4>35.Create a form and disable submit until all fields are filled.</h4>
+    <form id="formsuffix35">
+        <input type="text" id="nameinputsuffix35" placeholder="Name">
+        <input type="email" id="emailinputsuffix35" placeholder="Email">
+        <button id="submitsuffix35" disabled>Submit</button>
+    </form>
+
+    <script>
+        const formInputsuffix35 = document.querySelectorAll("#formsuffix35 input");
+        const submitBtnsuffix35 = document.getElementById("submitsuffix35");
+
+        formInputsuffix35.forEach(input => {
+            input.addEventListener("input", function () {
+                const allFilled = Array.from(formInputsuffix35).every(i => i.value.trim() !== "");
+                submitBtnsuffix35.disabled = !allFilled;
+            });
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-36 -->
+    <h4>36.Create a button that replaces text inside all paragraphs.</h4>
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+
+    <button onclick="replaceParagraphssuffix36()">Replace Text</button>
+
+    <script>
+        function replaceParagraphssuffix36() {
+            const parasuffix36 = document.getElementsByTagName("p");
+            for (let i = 0; i < parasuffix36.length; i++) {
+                parasuffix36[i].innerText = "This text has been replaced!";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-37 -->
+    <h4>37.Display the total character count across multiple textareas.</h4>
+    <textarea>Text one</textarea>
+    <textarea>Another text</textarea>
+
+    <p id="charcountsuffix37"></p>
+
+    <script>
+        const textareassuffix37 = document.getElementsByTagName("textarea");
+        let totalCharsuffix37 = 0;
+
+        for (let i = 0; i < textareassuffix37.length; i++) {
+            totalCharsuffix37 += textareassuffix37[i].value.length;
+        }
+
+        document.getElementById("charcountsuffix37").innerText =
+            "Total Characters: " + totalCharsuffix37;
+    </script>
+
+
+
+
+    <hr>
+
+    <!-- Task-38 -->
+    <h4>38.Create a button that freezes and unfreezes page scrolling.</h4>
+    <button onclick="toggleScrollsuffix38()">Freeze / Unfreeze Scroll</button>
+
+    <script>
+        let scrollFreesuffix38 = true;
+
+        function toggleScrollsuffix38() {
+            if (scrollFreesuffix38) {
+                document.body.style.overflow = "hidden";
+            } else {
+                document.body.style.overflow = "auto";
+            }
+            scrollFreesuffix38 = !scrollFreesuffix38;
+        }
+    </script>
+
+
+
+
+    <hr>
+
+    <!-- Task-39 -->
+    <h4>39.Display a warning when the user tries to close the browser tab.</h4>
+    <script>
+        window.addEventListener("beforeunload", function (event) {
+            event.preventDefault();
+            event.returnValue = "Are you sure you want to leave?";
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-40 -->
+    <h4>40.Create a simple three-section layout using CSS Flexbox.</h4>
+    <div id="flexContainersuffix40" style="display:flex; gap:10px;">
+        <section style="flex:1; padding:20px; background:#f2a">Section 1</section>
+        <section style="flex:1; padding:20px; background:#2af">Section 2</section>
+        <section style="flex:1; padding:20px; background:#fa2">Section 3</section>
+    </div>
+
+
+
+    <hr>
+
+    <!-- Task-41 -->
+    <h4>41.Create a button that toggles read-only state of input fields.</h4>
+    <input type="text" id="input1suffix41" placeholder="Input 1">
+    <input type="text" id="input2suffix41" placeholder="Input 2">
+
+    <button onclick="toggleReadonlysuffix41()">Toggle Read-Only</button>
+
+    <script>
+        let readonlyStateSuffix41 = false;
+
+        function toggleReadonlysuffix41() {
+            readonlyStateSuffix41 = !readonlyStateSuffix41;
+            document.getElementById("input1suffix41").readOnly = readonlyStateSuffix41;
+            document.getElementById("input2suffix41").readOnly = readonlyStateSuffix41;
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-42 -->
+    <h4>42.Convert input text to camelCase using JavaScript.</h4>
+    <input type="text" id="inputsuffix42" placeholder="Enter text">
+    <button onclick="convertCamelCasesuffix42()">Convert to camelCase</button>
+    <p id="outputsuffix42"></p>
+
+    <script>
+        function convertCamelCasesuffix42() {
+            let textSuffix42 = document.getElementById("inputsuffix42").value;
+            let wordsSuffix42 = textSuffix42.toLowerCase().split(" ");
+            for (let i = 1; i < wordsSuffix42.length; i++) {
+                wordsSuffix42[i] = wordsSuffix42[i].charAt(0).toUpperCase() + wordsSuffix42[i].slice(1);
+            }
+            document.getElementById("outputsuffix42").innerText = wordsSuffix42.join("");
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-43 -->
+    <h4>43.Create a button that highlights elements on mouse hover.</h4>
+    <p class="hoverItemsuffix43">Hover over me!</p>
+    <p class="hoverItemsuffix43">Me too!</p>
+
+    <button onclick="enableHoverHighlightsuffix43()">Enable Hover Highlight</button>
+
+    <script>
+        function enableHoverHighlightsuffix43() {
+            const elemsSuffix43 = document.getElementsByClassName("hoverItemsuffix43");
+            for (let i = 0; i < elemsSuffix43.length; i++) {
+                elemsSuffix43[i].addEventListener("mouseenter", function () {
+                    this.style.backgroundColor = "yellow";
+                });
+                elemsSuffix43[i].addEventListener("mouseleave", function () {
+                    this.style.backgroundColor = "";
+                });
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task- 44-->
+    <h4>44.Display a message when the browser loses internet connection.</h4>
+    <p id="connmessagesuffix44"></p>
+
+    <script>
+        window.addEventListener("offline", function () {
+            document.getElementById("connmessagesuffix44").innerText =
+                "You are offline!";
+        });
+
+        window.addEventListener("online", function () {
+            document.getElementById("connmessagesuffix44").innerText =
+                "You are back online!";
+        });
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-45 -->
+    <h4>45.Create a button that selects all text inside an input field.</h4>
+    <input type="text" id="inputsuffix45" value="Select me">
+    <button onclick="selectAllTextsuffix45()">Select All Text</button>
+
+    <script>
+        function selectAllTextsuffix45() {
+            const inputSuffix45 = document.getElementById("inputsuffix45");
+            inputSuffix45.select();
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-46 -->
+    <h4>46.Display the total number of disabled form elements.</h4>
+    <input type="text" disabled>
+    <input type="text">
+    <button disabled>Disabled Button</button>
+
+    <p id="disabledcountsuffix46"></p>
+
+    <script>
+        const disabledElementssuffix46 = document.querySelectorAll("input:disabled, button:disabled, select:disabled, textarea:disabled");
+        document.getElementById("disabledcountsuffix46").innerText =
+            "Total Disabled Elements: " + disabledElementssuffix46.length;
+    </script>
+
+
+    <hr>
+
+    <!-- Task-47 -->
+    <h4>47.Create a button that toggles visibility of all tables.</h4>
+    <table border="1">
+        <tr>
+            <td>Table 1</td>
+        </tr>
+    </table>
+    <table border="1">
+        <tr>
+            <td>Table 2</td>
+        </tr>
+    </table>
+
+    <button onclick="toggleTablessuffix47()">Toggle Tables</button>
+
+    <script>
+        let tablesVisibleSuffix47 = true;
+        function toggleTablessuffix47() {
+            const tablesSuffix47 = document.getElementsByTagName("table");
+            tablesVisibleSuffix47 = !tablesVisibleSuffix47;
+            for (let i = 0; i < tablesSuffix47.length; i++) {
+                tablesSuffix47[i].style.display = tablesVisibleSuffix47 ? "table" : "none";
+            }
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-48 -->
+    <h4>48.Create a simple sidebar layout using CSS.</h4>
+
+    <div id="layoutsuffix48" style="display:flex; height:200px; border:1px solid #000;">
+        <aside style="width:150px; background:#ccc; padding:10px;">Sidebar</aside>
+        <main style="flex:1; background:#eee; padding:10px;">Main Content</main>
+    </div>
+
+    <hr>
+
+    <!-- Task-49 -->
+    <h4>49.Display a confirmation message before deleting content.</h4>
+
+    <div id="contentsuffix49">This is content to delete.</div>
+    <button onclick="confirmDeletesuffix49()">Delete Content</button>
+
+    <script>
+        function confirmDeletesuffix49() {
+            if (confirm("Are you sure you want to delete this content?")) {
+                document.getElementById("contentsuffix49").remove();
+            }
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-50 -->
+    <h4>50.Dynamically change the page language attribute.</h4>
+    <button onclick="changeLangsuffix50()">Change Page Language to French</button>
+
+    <script>
+        function changeLangsuffix50() {
+            document.documentElement.lang = "fr";
+            alert("Page language changed to French!");
+        }
+    </script>
+
+
+
+    <hr>
+
+    <!-- Task-1 -->
+    <h4></h4>
+
+
+    <hr>
+
+
+</body>
+
+</html>

@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks Day-19</title>
+</head>
+
+<body>
+    <!-- Task-1 -->
+
+    <h4>1. Greeting message based on time</h4>
+    <h2 id="msg1"></h2>
+
+    <script>
+        const hour = new Date().getHours();
+        let message = "";
+
+        if (hour >= 5 && hour < 12) {
+            message = "Good Morning 🌅";
+        } else if (hour >= 12 && hour < 17) {
+            message = "Good Afternoon ☀️";
+        } else {
+            message = "Good Evening 🌙";
+        }
+
+        document.getElementById("msg1").textContent = message;
+    </script>
+
+    <hr>
+
+    <!-- Task-2 -->
+
+    <h4>2. Change color of all headings</h4>
+
+    <h1>Heading One</h1>
+    <h2>Heading Two</h2>
+    <h3>Heading Three</h3>
+
+    <button onclick="changeHeadingColor()">Change Heading Color</button>
+
+    <script>
+        function changeHeadingColor() {
+            const headings = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
+            headings.forEach(function (heading) {
+                heading.style.color = "blue";
+            });
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-3 -->
+
+    <h4>3. Display message on Enter key press</h4>
+
+    <input type="text" id="msg3Input" placeholder="Type something and press Enter">
+    <p id="msg3"></p>
+
+    <script>
+        const input = document.getElementById("msg3Input");
+
+        input.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                document.getElementById("msg3").textContent =
+                    "You pressed Enter! Input value: " + input.value;
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-4 -->
+
+    <h4>4. Show browser name</h4>
+    <p id="msg4"></p>
+
+    <script>
+        let browserName = "Unknown Browser";
+
+        if (navigator.userAgent.indexOf("Chrome") !== -1 && navigator.userAgent.indexOf("Edg") === -1) {
+            browserName = "Google Chrome";
+        } else if (navigator.userAgent.indexOf("Edg") !== -1) {
+            browserName = "Microsoft Edge";
+        } else if (navigator.userAgent.indexOf("Firefox") !== -1) {
+            browserName = "Mozilla Firefox";
+        } else if (navigator.userAgent.indexOf("Safari") !== -1) {
+            browserName = "Safari";
+        }
+
+        document.getElementById("msg4").textContent =
+            "Your browser is: " + browserName;
+    </script>
+
+    <hr>
+
+    <!-- Task-5 -->
+
+    <h4>5. Change paragraph letter spacing</h4>
+
+    <p id="msg5">
+        This paragraph text will have its letter spacing changed using JavaScript.
+    </p>
+
+    <button onclick="changeSpacing()">Change Letter Spacing</button>
+
+    <script>
+        function changeSpacing() {
+            document.getElementById("msg5").style.letterSpacing = "4px";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-6 -->
+
+    <h4>6. Change background color of only one section</h4>
+
+    <div id="section6" style="padding:10px; border:1px solid #000;">
+        This is Section 6
+    </div>
+    <button onclick="changeBg()">Change Section Color</button>
+
+    <script>
+        function changeBg() {
+            document.getElementById("section6").style.backgroundColor = "lightgreen";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-7 -->
+
+    <h4>7. Display total number of links on the page</h4>
+
+    <a href="#">Link 1</a>
+    <a href="#">Link 2</a>
+    <a href="#">Link 3</a>
+
+    <p id="msg7"></p>
+
+    <script>
+        const totalLinks = document.getElementsByTagName("a").length;
+        document.getElementById("msg7").textContent =
+            "Total number of links: " + totalLinks;
+    </script>
+
+    <hr>
+
+    <!-- Task-8 -->
+    <!-- task-8 -->
+    <h4>8. Reverse text input value</h4>
+
+    <input type="text" id="input8" placeholder="Enter text">
+    <p id="msg8"></p>
+
+    <script>
+        document.getElementById("input8").addEventListener("input", function () {
+            const value = this.value;
+            const reversed = value.split("").reverse().join("");
+            document.getElementById("msg8").textContent = reversed;
+        });
+    </script>
+
+
+    <!-- Task-9 -->
+
+    <h4>9. Hide the first list item</h4>
+
+    <ul id="list9">
+        <li>Item One</li>
+        <li>Item Two</li>
+        <li>Item Three</li>
+    </ul>
+
+    <button onclick="hideFirstItem()">Hide First Item</button>
+
+    <script>
+        function hideFirstItem() {
+            const firstItem = document.querySelector("#list9 li");
+            if (firstItem) {
+                firstItem.style.display = "none";
+            }
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-10 -->
+
+    <h4>10. Display screen width and height</h4>
+
+    <p id="msg10"></p>
+
+    <script>
+        const width = screen.width;
+        const height = screen.height;
+
+        document.getElementById("msg10").textContent =
+            "Screen Width: " + width + "px, Screen Height: " + height + "px";
+    </script>
+
+    <hr>
+
+    <!-- Task-11 -->
+
+    <h4>11. Change paragraph text direction</h4>
+
+    <p id="msg11">This paragraph will change text direction.</p>
+    <button onclick="toggleDirection()">Toggle Text Direction</button>
+
+    <script>
+        function toggleDirection() {
+            const p = document.getElementById("msg11");
+            if (p.style.direction === "rtl") {
+                p.style.direction = "ltr";
+            } else {
+                p.style.direction = "rtl";
+            }
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-12 -->
+
+    <h4>12. Display message when input loses focus</h4>
+
+    <input type="text" id="input12" placeholder="Type something">
+    <p id="msg12"></p>
+
+    <script>
+        document.getElementById("input12").addEventListener("blur", function () {
+            document.getElementById("msg12").textContent =
+                "Input lost focus! You typed: " + this.value;
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-13 -->
+
+    <h4>13. Change font color of even paragraphs</h4>
+
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+    <p>Paragraph 3</p>
+    <p>Paragraph 4</p>
+
+    <button onclick="colorEvenParagraphs()">Change Even Paragraphs Color</button>
+
+    <script>
+        function colorEvenParagraphs() {
+            const paragraphs = document.querySelectorAll("p");
+            paragraphs.forEach((p, index) => {
+                if ((index + 1) % 2 === 0) {
+                    p.style.color = "red";
+                }
+            });
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-14 -->
+
+    <h4>14. Display number of images on the page</h4>
+
+    <img src="https://via.placeholder.com/50" alt="img1">
+    <img src="https://via.placeholder.com/50" alt="img2">
+    <img src="https://via.placeholder.com/50" alt="img3">
+
+    <p id="msg14"></p>
+
+    <script>
+        const totalImages = document.getElementsByTagName("img").length;
+        document.getElementById("msg14").textContent =
+            "Total number of images: " + totalImages;
+    </script>
+
+    <hr>
+
+    <!-- Task-15 -->
+
+    <h4>15. Toggle text case</h4>
+
+    <p id="msg15">This text will change case.</p>
+    <button onclick="toggleCase()">Toggle Case</button>
+
+    <script>
+        let isUpper = false;
+        function toggleCase() {
+            const p = document.getElementById("msg15");
+            if (isUpper) {
+                p.textContent = p.textContent.toLowerCase();
+            } else {
+                p.textContent = p.textContent.toUpperCase();
+            }
+            isUpper = !isUpper;
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-16 -->
+
+    <h4>16. Simple form with thank-you message</h4>
+
+    <form id="form16">
+        <input type="text" placeholder="Enter your name" required>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="msg16"></p>
+
+    <script>
+        document.getElementById("form16").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("msg16").textContent = "Thank you for submitting!";
+            this.reset();
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-17 -->
+
+    <h4>17. Change div border width</h4>
+
+    <div id="div17" style="padding:20px; border:2px solid black;">
+        This is a bordered div
+    </div>
+    <button onclick="changeBorder()">Change Border Width</button>
+
+    <script>
+        function changeBorder() {
+            document.getElementById("div17").style.borderWidth = "6px";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-18 -->
+
+    <h4>18. Display current URL</h4>
+
+    <p id="msg18"></p>
+
+    <script>
+        document.getElementById("msg18").textContent =
+            "Current URL: " + window.location.href;
+    </script>
+
+    <hr>
+
+    <!-- Task-19 -->
+
+    <h4>19. Reset a specific input field</h4>
+
+    <input type="text" id="input19" placeholder="Type something here">
+    <button onclick="resetInput()">Reset Input</button>
+
+    <script>
+        function resetInput() {
+            document.getElementById("input19").value = "";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-20 -->
+
+    <h4>20. Add extra spacing between words</h4>
+
+    <p id="msg20">This paragraph will have extra spacing between words.</p>
+    <button onclick="addWordSpacing()">Add Word Spacing</button>
+
+    <script>
+        function addWordSpacing() {
+            document.getElementById("msg20").style.wordSpacing = "10px";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-21 -->
+
+    <h4>21. Change background color randomly</h4>
+
+    <button onclick="randomBg()">Change Background Color</button>
+
+    <script>
+        function randomBg() {
+            const colors = ["#FFCDD2", "#C8E6C9", "#BBDEFB", "#FFF9C4", "#D1C4E9"];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundColor = randomColor;
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-22 -->
+
+    <h4>22. Count characters excluding spaces</h4>
+
+    <input type="text" id="input22" placeholder="Type something">
+    <p id="msg22"></p>
+
+    <script>
+        document.getElementById("input22").addEventListener("input", function () {
+            const value = this.value.replace(/\s/g, '');
+            document.getElementById("msg22").textContent =
+                "Number of characters (excluding spaces): " + value.length;
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-23 -->
+    <h4></h4>
+    <!-- task-23 -->
+    <h4>23. Hide all input fields</h4>
+
+    <input type="text" placeholder="Input 1">
+    <input type="text" placeholder="Input 2">
+    <input type="number" placeholder="Input 3">
+    <button onclick="hideInputs()">Hide All Inputs</button>
+
+    <script>
+        function hideInputs() {
+            const inputs = document.querySelectorAll("input");
+            inputs.forEach(input => input.style.display = "none");
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-24 -->
+
+    <h4>24. Display message on page click</h4>
+
+    <p id="msg24"></p>
+
+    <script>
+        document.addEventListener("click", function () {
+            document.getElementById("msg24").textContent = "You clicked somewhere on the page!";
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-25 -->
+
+    <h4>25. Change header height</h4>
+
+    <header id="header25" style="background-color:#ddd; padding:20px;">
+        This is a simple header
+    </header>
+    <button onclick="changeHeaderHeight()">Change Header Height</button>
+
+    <script>
+        function changeHeaderHeight() {
+            document.getElementById("header25").style.height = "100px";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-26 -->
+
+    <h4>26. Allow only numbers and decimal values</h4>
+
+    <input type="text" id="input26" placeholder="Enter number">
+
+    <p id="msg26"></p>
+
+    <script>
+        document.getElementById("input26").addEventListener("input", function () {
+            // Remove invalid characters except numbers and decimal
+            this.value = this.value.replace(/[^0-9.]/g, '');
+            // Ensure only one decimal point
+            const parts = this.value.split('.');
+            if (parts.length > 2) {
+                this.value = parts[0] + '.' + parts[1];
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-27 -->
+
+    <h4>27. Copy text to clipboard</h4>
+
+    <input type="text" id="input27" placeholder="Type something">
+    <button onclick="copyText()">Copy Text</button>
+    <p id="msg27"></p>
+
+    <script>
+        function copyText() {
+            const input = document.getElementById("input27");
+            input.select();
+            input.setSelectionRange(0, 99999); // For mobile devices
+            navigator.clipboard.writeText(input.value).then(() => {
+                document.getElementById("msg27").textContent = "Text copied to clipboard!";
+            });
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-28 -->
+
+    <h4>28. Display total number of form elements</h4>
+
+    <form>
+        <input type="text">
+        <input type="checkbox">
+        <input type="radio">
+        <select>
+            <option>Option 1</option>
+        </select>
+    </form>
+
+    <p id="msg28"></p>
+
+    <script>
+        const formElements = document.querySelectorAll("form input, form select, form textarea, form button");
+        document.getElementById("msg28").textContent =
+            "Total number of form elements: " + formElements.length;
+    </script>
+
+    <hr>
+
+    <!-- Task-29 -->
+
+    <h4>29. Toggle border visibility of all divs</h4>
+
+    <div style="border:2px solid black; padding:10px; margin:5px;">Div 1</div>
+    <div style="border:2px solid black; padding:10px; margin:5px;">Div 2</div>
+
+    <button onclick="toggleDivBorders()">Toggle Div Borders</button>
+
+    <script>
+        let bordersVisible = true;
+        function toggleDivBorders() {
+            const divs = document.querySelectorAll("div");
+            divs.forEach(div => {
+                div.style.border = bordersVisible ? "none" : "2px solid black";
+            });
+            bordersVisible = !bordersVisible;
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-30 -->
+
+    <h4>30. Store and display last visited time</h4>
+
+    <p id="msg30"></p>
+
+    <script>
+        const now = new Date();
+        const lastVisited = localStorage.getItem("lastVisited");
+        if (lastVisited) {
+            document.getElementById("msg30").textContent = "Your last visit was: " + lastVisited;
+        } else {
+            document.getElementById("msg30").textContent = "This is your first visit!";
+        }
+        localStorage.setItem("lastVisited", now.toLocaleString());
+    </script>
+
+    <hr>
+
+    <!-- Task-31 -->
+
+    <h4>31. Sort list of names alphabetically</h4>
+
+    <ul id="list31">
+        <li>Vetri</li>
+        <li>Amjath</li>
+        <li>Dheena</li>
+        <li>Althaf</li>
+    </ul>
+
+    <button onclick="sortNames()">Sort Names</button>
+
+    <script>
+        function sortNames() {
+            const ul = document.getElementById("list31");
+            const items = Array.from(ul.getElementsByTagName("li"));
+            items.sort((a, b) => a.textContent.localeCompare(b.textContent));
+            ul.innerHTML = "";
+            items.forEach(item => ul.appendChild(item));
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-32 -->
+
+    <h4>32. Validate number within range</h4>
+
+    <input type="number" id="input32" placeholder="Enter number">
+    <p id="msg32"></p>
+
+    <script>
+        const min = 10;
+        const max = 50;
+
+        document.getElementById("input32").addEventListener("input", function () {
+            const value = Number(this.value);
+            if (value < min || value > max) {
+                document.getElementById("msg32").textContent = `Number must be between ${min} and ${max}`;
+                this.style.borderColor = "red";
+            } else {
+                document.getElementById("msg32").textContent = "Number is within range!";
+                this.style.borderColor = "green";
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-33 -->
+
+    <h4>33. Toggle page language direction</h4>
+
+    <button onclick="togglePageDirection()">Toggle Page Direction</button>
+
+    <script>
+        function togglePageDirection() {
+            document.body.dir = document.body.dir === "rtl" ? "ltr" : "rtl";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-34 -->
+
+    <h4>34. Message on tab switch</h4>
+
+    <p id="msg34"></p>
+
+    <script>
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+                document.getElementById("msg34").textContent = "You switched tabs!";
+            } else {
+                document.getElementById("msg34").textContent = "Welcome back!";
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-35 -->
+
+    <h4>35. Highlight empty fields on form submit</h4>
+
+    <form id="form35">
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <input type="number" placeholder="Age">
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        document.getElementById("form35").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const inputs = this.querySelectorAll("input");
+            inputs.forEach(input => {
+                if (input.value.trim() === "") {
+                    input.style.borderColor = "red";
+                } else {
+                    input.style.borderColor = "green";
+                }
+            });
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-36 -->
+
+    <h4>36. Remove all child elements inside a div</h4>
+
+    <div id="div36" style="padding:10px; border:1px solid black;">
+        <p>Child 1</p>
+        <p>Child 2</p>
+        <p>Child 3</p>
+    </div>
+    <button onclick="removeChildren()">Remove Children</button>
+
+    <script>
+        function removeChildren() {
+            const div = document.getElementById("div36");
+            div.innerHTML = "";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-37 -->
+
+    <h4>37. Display total word count from multiple inputs</h4>
+
+    <input type="text" class="input37" placeholder="First input">
+    <input type="text" class="input37" placeholder="Second input">
+    <input type="text" class="input37" placeholder="Third input">
+    <p id="msg37"></p>
+
+    <script>
+        const inputs37 = document.querySelectorAll(".input37");
+        inputs37.forEach(input => {
+            input.addEventListener("input", countWords);
+        });
+
+        function countWords() {
+            let totalWords = 0;
+            inputs37.forEach(input => {
+                totalWords += input.value.trim().split(/\s+/).filter(w => w).length;
+            });
+            document.getElementById("msg37").textContent = "Total words: " + totalWords;
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-38 -->
+
+    <h4>38. Lock and unlock a form</h4>
+
+    <form id="form38">
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <button type="submit">Submit</button>
+    </form>
+    <button onclick="toggleForm()">Lock / Unlock Form</button>
+
+    <script>
+        let formLocked = false;
+        function toggleForm() {
+            const inputs = document.querySelectorAll("#form38 input, #form38 button");
+            formLocked = !formLocked;
+            inputs.forEach(input => input.disabled = formLocked);
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-39 -->
+
+
+    <h4>39. Warning on page refresh</h4>
+
+    <script>
+        window.addEventListener("beforeunload", function (e) {
+            e.preventDefault();
+            e.returnValue = '';
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-40 -->
+
+    <h4>40. Simple layout using semantic HTML</h4>
+
+    <header style="background:#ddd; padding:10px;">Header Section</header>
+    <nav style="background:#eee; padding:10px;">Navigation Menu</nav>
+    <main style="padding:10px;">
+        <section style="margin-bottom:10px;">Main Content Section 1</section>
+        <section>Main Content Section 2</section>
+    </main>
+    <aside style="background:#f4f4f4; padding:10px;">Sidebar</aside>
+    <footer style="background:#ccc; padding:10px;">Footer Section</footer>
+
+    <h4></h4>
+    <hr>
+
+    <!-- Task-41 -->
+    <h4>41. Toggle visibility of multiple sections</h4>
+
+    <section class="section41" style="padding:10px; border:1px solid #000;">Section 1</section>
+    <section class="section41" style="padding:10px; border:1px solid #000;">Section 2</section>
+    <section class="section41" style="padding:10px; border:1px solid #000;">Section 3</section>
+
+    <button onclick="toggleSections()">Toggle Sections</button>
+
+    <script>
+        let visible41 = true;
+        function toggleSections() {
+            const sections = document.querySelectorAll(".section41");
+            sections.forEach(sec => {
+                sec.style.display = visible41 ? "none" : "block";
+            });
+            visible41 = !visible41;
+        }
+    </script>
+
+
+    <hr>
+
+    <!-- Task-42 -->
+
+    <h4>42. Convert input to title case</h4>
+
+    <input type="text" id="input42" placeholder="Enter text">
+    <p id="msg42"></p>
+
+    <script>
+        document.getElementById("input42").addEventListener("input", function () {
+            const value = this.value.toLowerCase().split(" ").map(word => {
+                return word.charAt(0).toUpperCase() + word.slice(1);
+            }).join(" ");
+            document.getElementById("msg42").textContent = value;
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-43 -->
+
+    <h4>43. Change background color based on time of day</h4>
+
+    <button onclick="timeBasedBg()">Change Background</button>
+
+    <script>
+        function timeBasedBg() {
+            const hour = new Date().getHours();
+            let color = "white";
+            if (hour >= 5 && hour < 12) color = "#FFFAE3"; // Morning
+            else if (hour >= 12 && hour < 17) color = "#FFF3E3"; // Afternoon
+            else color = "#E3F0FF"; // Evening/Night
+            document.body.style.backgroundColor = color;
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-44 -->
+    <h4></h4><!-- task-44 -->
+    <h4>44. Display message when browser goes online</h4>
+
+    <p id="msg44"></p>
+
+    <script>
+        window.addEventListener("online", function () {
+            document.getElementById("msg44").textContent = "You are back online!";
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-45 -->
+
+    <h4>45. Highlight all required input fields</h4>
+
+    <form id="form45">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Optional">
+        <button type="button" onclick="highlightRequired()">Highlight Required</button>
+    </form>
+
+    <script>
+        function highlightRequired() {
+            const requiredInputs = document.querySelectorAll("#form45 input[required]");
+            requiredInputs.forEach(input => {
+                input.style.backgroundColor = "#FFEB3B"; // Yellow highlight
+            });
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-46 -->
+
+    <h4>46. Display total number of checked checkboxes</h4>
+
+    <input type="checkbox" class="chk46"> Option 1
+    <input type="checkbox" class="chk46"> Option 2
+    <input type="checkbox" class="chk46"> Option 3
+    <p id="msg46"></p>
+
+    <script>
+        const checkboxes46 = document.querySelectorAll(".chk46");
+        checkboxes46.forEach(chk => {
+            chk.addEventListener("change", function () {
+                const totalChecked = document.querySelectorAll(".chk46:checked").length;
+                document.getElementById("msg46").textContent = "Checked checkboxes: " + totalChecked;
+            });
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-47 -->
+
+    <h4>47. Disable page scrolling</h4>
+
+    <button onclick="disableScroll()">Disable Scrolling</button>
+
+    <script>
+        function disableScroll() {
+            document.body.style.overflow = "hidden";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-48 -->
+
+    <h4>48. Simple two-column layout using CSS</h4>
+
+    <div style="display:flex; gap:10px;">
+        <div style="flex:1; background:#f0f0f0; padding:10px;">Column 1</div>
+        <div style="flex:1; background:#d0d0d0; padding:10px;">Column 2</div>
+    </div>
+
+    <hr>
+
+    <!-- Task-49 -->
+    
+    <h4>49. Display message after copying text</h4>
+
+    <input type="text" id="input49" placeholder="Type text">
+    <button onclick="copyText49()">Copy Text</button>
+    <p id="msg49"></p>
+
+    <script>
+        function copyText49() {
+            const input = document.getElementById("input49");
+            input.select();
+            input.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(input.value).then(() => {
+                document.getElementById("msg49").textContent = "Text successfully copied!";
+            });
+        }
+    </script>
+
+    <hr>
+
+    <!-- Task-50 -->
+    
+    <h4>50. Dynamically change meta description</h4>
+
+    <p>Meta description will be updated via JavaScript.</p>
+
+    <script>
+        let metaDesc = document.querySelector('meta[name="description"]');
+        if (!metaDesc) {
+            metaDesc = document.createElement("meta");
+            metaDesc.name = "description";
+            document.head.appendChild(metaDesc);
+        }
+        metaDesc.content = "This is the updated meta description via JavaScript.";
+    </script>
+
+    <hr>
+
+    <!-- Task- -->
+    <h4></h4>
+    <hr>
+
+
+</body>
+
+</html>

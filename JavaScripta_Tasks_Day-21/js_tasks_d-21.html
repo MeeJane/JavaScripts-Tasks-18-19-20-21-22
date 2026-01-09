@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks Day-21</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+    <!-- Task-1 -->
+    <h4 id="title1">1.Create a box that uses @keyframes to move left to right continuously.</h4>
+
+    <div id="container1">
+        <div id="boxsuffix1">Move</div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const box1 = document.getElementById("boxsuffix1");
+
+            box1.style.animation = "moveRight1 2s linear infinite alternate";
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-2 -->
+    <h4 id="title2">2.Create a loading text animation using CSS keyframes.</h4>
+
+    <div id="loadingTextsuffix2">Loading<span id="dotsuffix2"></span></div>
+
+    <script>
+        let dotCount2 = 0;
+        setInterval(() => {
+            dotCount2 = (dotCount2 + 1) % 4;
+            document.getElementById("dotsuffix2").innerText = ".".repeat(dotCount2);
+        }, 500);
+    </script>
+
+    <hr>
+
+
+    <!-- Task-3 -->
+    <h4 id="title3">3.Animate a div to fade in and slide up on page load.</h4>
+
+    <div id="fadeBoxsuffix3">Smooth Entrance</div>
+
+    <script>
+        window.addEventListener("load", () => {
+            document.getElementById("fadeBoxsuffix3").classList.add("showsuffix3");
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-4 -->
+    <h4 id="title4">4.Create a button that triggers a CSS keyframe animation on click.</h4>
+
+    <button id="btnsuffix4">Animate</button>
+    <div id="boxsuffix4"></div>
+
+    <script>
+        document.getElementById("btnsuffix4").onclick = () => {
+            const box4 = document.getElementById("boxsuffix4");
+            box4.classList.remove("animatesuffix4");
+            void box4.offsetWidth;
+            box4.classList.add("animatesuffix4");
+        };
+    </script>
+
+    <hr>
+
+    <!-- Task-5 -->
+    <h4 id="title5">5.Create a card that flips on hover using CSS transform.</h4>
+
+    <div id="cardsuffix5">
+        <div id="cardInnersuffix5">
+            <div id="cardFrontsuffix5">FRONT</div>
+            <div id="cardBacksuffix5">BACK</div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("cardsuffix5").onclick = () => {
+            document.getElementById("cardInnersuffix5")
+                .classList.toggle("flipsuffix5");
+        };
+    </script>
+
+    <!-- Task-6 -->
+    <h4 id="title6">6.Animate a progress effect using width change and keyframes.</h4>
+    <div id="progressContainersuffix6">
+        <div id="progressBarsuffix6"></div>
+    </div>
+
+    <script>
+        window.addEventListener("load", () => {
+            document.getElementById("progressBarsuffix6").classList.add("animatesuffix6");
+        });
+
+    </script>
+
+    <hr>
+
+    <!-- Task-7 -->
+    <h4 id="title7">7.Create a bouncing ball animation using CSS.</h4>
+    <div id="ballsuffix7"></div>
+
+    <script>
+        document.getElementById("ballsuffix7").classList.add("bouncesuffix7");
+    </script>
+
+    <hr>
+
+    <!-- Task-8 -->
+    <h4 id="title8">8.Create a rotating loader using border and keyframes.</h4>
+    <div id="loadersuffix8"></div>
+
+    <script>
+        document.getElementById("loadersuffix8").classList.add("rotatesuffix8");
+    </script>
+
+    <hr>
+
+    <!-- Task-9 -->
+    <h4 id="title9">9.Animate text color change using keyframes.</h4>
+    <p id="textColorsuffix9">Color Changing Text</p>
+
+    <script>
+        document.getElementById("textColorsuffix9").classList.add("colorsuffix9");
+    </script>
+
+    <hr>
+
+    <!-- Task-10 -->
+    <h4 id="title10">10.Create a pulse animation for a button.</h4>
+    <button id="pulseButtonsuffix10">Pulse Button</button>
+
+    <script>
+        document.getElementById("pulseButtonsuffix10").classList.add("pulsesuffix10");
+    </script>
+
+    <!-- Task-11 -->
+    <h4 id="title11">11.Pause a CSS animation when the mouse hovers over an element.</h4>
+    <div id="hoversuffix11"></div>
+
+    <script>
+        const hoverBox11 = document.getElementById("hoversuffix11");
+        hoverBox11.classList.add("movesuffix11");
+    </script>
+
+    <hr>
+
+    <!-- Task-12 -->
+    <h4 id="title12">12.Change animation speed using a button click.</h4>
+    <button id="speedButtonsuffix12">Increase Speed</button>
+    <div id="speedBoxsuffix12"></div>
+
+    <script>
+        let speed12 = 3;
+        const box12 = document.getElementById("speedBoxsuffix12");
+        box12.classList.add("runsuffix12");
+
+        document.getElementById("speedButtonsuffix12").onclick = () => {
+            speed12 = speed12 > 1 ? speed12 - 1 : 3;
+            box12.style.animationDuration = speed12 + "s";
+        };
+    </script>
+
+    <hr>
+
+    <!-- Task-13 -->
+    <h4 id="title13">13.Create an animation that runs only once when the page loads.</h4>
+    <div id="oncesuffix13"></div>
+
+    <script>
+        document.getElementById("oncesuffix13").classList.add("playsuffix13");
+    </script>
+
+    <hr>
+
+    <!-- Task-14 -->
+    <h4 id="title14">14.Create a div that alternates between two positions using animation-direction.</h4>
+    <div id="alternatesuffix14"></div>
+
+    <script>
+        document.getElementById("alternatesuffix14").classList.add("alternatesuffix14run");
+    </script>
+
+    <hr>
+
+    <!-- Task-15 -->
+    <h4 id="title15">15.Create a CSS animation that starts after a delay.</h4>
+    <div id="delaysuffix15"></div>
+
+    <script>
+        document.getElementById("delaysuffix15").classList.add("delaysuffix15run");
+    </script>
+
+    <!-- Task-16 -->
+    <h4 id="title16">16.Trigger animation by adding and removing a class using JavaScript.</h4>
+    <button id="triggersuffix16">Trigger Animation</button>
+    <div id="boxsuffix16"></div>
+
+    <script>
+        document.getElementById("triggersuffix16").onclick = () => {
+            const box16 = document.getElementById("boxsuffix16");
+            box16.classList.remove("animatesuffix16");
+            void box16.offsetWidth;
+            box16.classList.add("animatesuffix16");
+        };
+    </script>
+
+    <hr>
+
+    <!-- Task-17 -->
+    <h4 id="title17">17.Create a hover animation that uses both scale and rotate.</h4>
+    <div id="hoversuffix17">Hover Me</div>
+
+    <hr>
+
+    <!-- Task-18 -->
+    <h4 id="title18">
+        18.Create a text typing-like effect using CSS animation.</h4>
+    <p id="typingsuffix18">Typing Effect Text</p>
+
+    <hr>
+
+    <!-- Task-19 -->
+    <h4 id="title19">
+        19.Animate background color gradient using keyframes.</h4>
+    <div id="gradientsuffix19"></div>
+
+    <script>
+        document.getElementById("gradientsuffix19").classList.add("gradientsuffix19run");
+    </script>
+
+    <hr>
+
+    <!-- Task-20 -->
+    <h4 id="title20">20.Create a box that shakes when a button is clicked.</h4>
+    <button id="shakesuffix20btn">Shake Box</button>
+    <div id="shakesuffix20"></div>
+
+    <script>
+        document.getElementById("shakesuffix20btn").onclick = () => {
+            const box20 = document.getElementById("shakesuffix20");
+            box20.classList.remove("shakesuffix20run");
+            void box20.offsetWidth;
+            box20.classList.add("shakesuffix20run");
+        };
+    </script>
+
+    <!-- Task-21 -->
+    <h4 id="title21">21. Stop and restart an animation using JavaScript.</h4>
+    <button id="stopsuffix21">Stop</button>
+    <button id="restartsuffix21">Restart</button>
+    <div id="boxsuffix21"></div>
+
+    <script>
+        const box21 = document.getElementById("boxsuffix21");
+        box21.classList.add("runsuffix21");
+
+        document.getElementById("stopsuffix21").onclick = () =>
+            box21.style.animationPlayState = "paused";
+
+        document.getElementById("restartsuffix21").onclick = () =>
+            box21.style.animationPlayState = "running";
+    </script>
+
+    <hr>
+
+    <!-- Task-22 -->
+    <h4 id="title22">22. Create an animation that fills a bar from 0% to 100%.</h4>
+    <div id="barsuffix22">
+        <div id="fillsuffix22"></div>
+    </div>
+
+    <script>
+        document.getElementById("fillsuffix22").classList.add("fillsuffix22run");
+    </script>
+
+    <hr>
+
+    <!-- Task-23 -->
+    <h4 id="title23">23. Create multiple elements that animate with different delays.</h4>
+    <div class="boxesuffix23"></div>
+    <div class="boxesuffix23 delay1suffix23"></div>
+    <div class="boxesuffix23 delay2suffix23"></div>
+
+    <script>
+        document.querySelectorAll(".boxesuffix23")
+            .forEach(b => b.classList.add("runsuffix23"));
+    </script>
+
+    <hr>
+
+    <!-- Task-24 -->
+    <h4 id="title24">24. Create a CSS animation using animation-fill-mode.</h4>
+    <div id="fillsuffix24"></div>
+
+    <script>
+        document.getElementById("fillsuffix24").classList.add("runsuffix24");
+    </script>
+
+    <hr>
+
+    <!-- Task-25 -->
+    <h4 id="title25">25. Create an animation that changes both opacity and position.</h4>
+    <div id="movesuffix25"></div>
+
+    <script>
+        document.getElementById("movesuffix25").classList.add("runsuffix25");
+    </script>
+
+    <hr>
+
+    <!-- Task-26 -->
+    <h4 id="title26">26. Create a responsive layout with three breakpoints (mobile, tablet, desktop).</h4>
+    <div id="layoutsuffix26">
+        <div class="colsuffix26">One</div>
+        <div class="colsuffix26">Two</div>
+        <div class="colsuffix26">Three</div>
+    </div>
+
+    <hr>
+
+    <!-- Task-27 -->
+    <h4 id="title27">27. Change animation behavior based on screen size using media queries.</h4>
+    <div id="screensuffix27"></div>
+
+    <script>
+        document.getElementById("screensuffix27").classList.add("runsuffix27");
+    </script>
+
+    <hr>
+
+    <!-- Task-28 -->
+    <h4 id="title28">28. Disable animations completely on screens smaller than 600px.</h4>
+    <div id="disablesuffix28"></div>
+
+    <script>
+        document.getElementById("disablesuffix28").classList.add("runsuffix28");
+    </script>
+
+    <hr>
+
+    <!-- Task-29 -->
+    <h4 id="title29">29. Create a responsive navbar with animated open/close effect.</h4>
+    <button id="navBtnsuffix29">Toggle Menu</button>
+    <div id="navsuffix29">
+        <a>Home</a>
+        <a>About</a>
+        <a>Contact</a>
+    </div>
+
+    <script>
+        const navBtn29 = document.getElementById("navBtnsuffix29");
+        const nav29 = document.getElementById("navsuffix29");
+
+        // Initially hide
+        nav29.style.height = "0px";
+        nav29.style.overflow = "hidden";
+        nav29.style.transition = "height 0.3s ease";
+
+        navBtn29.onclick = () => {
+            if (nav29.style.height === "0px" || nav29.style.height === "") {
+                // Expand
+                nav29.style.height = nav29.scrollHeight + "px";
+            } else {
+                // Collapse
+                nav29.style.height = "0px";
+            }
+        };
+
+    </script>
+
+    <hr>
+
+    <!-- Task-30 -->
+    <h4 id="title30">30. Change animation duration for mobile and desktop using media queries.</h4>
+    <div id="durationsuffix30"></div>
+
+    <script>
+        document.getElementById("durationsuffix30").classList.add("runsuffix30");
+    </script>
+
+    <!-- Task-31 -->
+    <h4 id="title31">31. Create a responsive card layout with animated hover effects.</h4>
+    <div id="cardsuffix31">
+        <div class="cardItemsuffix31">Card 1</div>
+        <div class="cardItemsuffix31">Card 2</div>
+        <div class="cardItemsuffix31">Card 3</div>
+    </div>
+
+    <hr>
+
+    <!-- Task-32 -->
+    <h4 id="title32">32. Switch from grid layout to flex layout using media queries.</h4>
+    <div id="layoutsuffix32">
+        <div class="itemsuffix32">A</div>
+        <div class="itemsuffix32">B</div>
+        <div class="itemsuffix32">C</div>
+    </div>
+
+    <hr>
+
+    <!-- Task-33 -->
+    <h4 id="title33">33. Create a sidebar that slides in only on mobile view.</h4>
+    <button id="sideBtnsuffix33">Toggle Sidebar</button>
+    <div id="sidebarsuffix33">Mobile Sidebar</div>
+
+    <script>
+        document.getElementById("sideBtnsuffix33").onclick = () =>
+            document.getElementById("sidebarsuffix33").classList.toggle("opensuffix33");
+    </script>
+
+    <hr>
+
+    <!-- Task-34 -->
+    <h4 id="title34">34. Animate layout reflow when screen size changes.</h4>
+    <div id="reflowsuffix34">
+        <div class="boxsuffix34"></div>
+        <div class="boxsuffix34"></div>
+    </div>
+
+    <hr>
+
+    <!-- Task-35 -->
+    <h4 id="title35">35. Create a responsive image gallery with animated hover zoom.</h4>
+    <div id="gallerysuffix35">
+        <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=1024x1024&w=is&k=20&c=NQtm4v1Uzp2luv-6f3qORcq9pDtz2H56p8g9Xix8cY0="
+            class="imgsufffix35">
+        <img src="https://media.istockphoto.com/id/865452250/photo/surreal-enigmatic-picture-on-canvas.jpg?s=1024x1024&w=is&k=20&c=WOIQoxyZlFqBAkhZHfZsC3RGdTkvKG5uIB-J6NGLq_0="
+            class="imgsufffix35">
+        <img src="https://media.istockphoto.com/id/2148262669/photo/tilia-stem.jpg?s=1024x1024&w=is&k=20&c=P4wR9YnKUPjjeXU3jpxWAGw4HEDo8TALP5KmGd_vc1U="
+            class="imgsufffix35">
+    </div>
+
+    <hr>
+
+    <!-- Task-36 -->
+    <h4 id="title36">36. Use media queries to change keyframe animation direction.</h4>
+    <div id="directionsuffix36"></div>
+
+    <script>
+        document.getElementById("directionsuffix36").classList.add("runsuffix36");
+    </script>
+
+    <hr>
+
+    <!-- Task-37 -->
+    <h4 id="title37">37. Create text that animates differently on mobile vs desktop.</h4>
+    <p id="textsuffix37">Responsive Text Animation</p>
+
+    <script>
+        document.getElementById("textsuffix37").classList.add("runsuffix37");
+    </script>
+
+    <hr>
+
+    <!-- Task-38 -->
+    <h4 id="title38">38. Create a responsive banner with animated text.</h4>
+    <div id="container38"
+        style="background: #333; height: 150px; display:flex; justify-content:center; align-items:center;">
+        <span id="bannerTextsuffix38">Welcome Team!</span>
+    </div>
+
+    <button onclick="animateBanner()">Show Banner</button>
+
+
+    <script>
+        function animateBanner() {
+            const banner = document.getElementById("bannerTextsuffix38");
+            banner.classList.add("runsuffix38");
+        }
+
+    </script>
+
+    <hr>
+
+    <!-- Task-39 -->
+    <h4 id="title39">39. Reduce animation motion when screen width is small.</h4>
+    <div id="motionsuffix39"></div>
+
+    <script>
+        document.getElementById("motionsuffix39").classList.add("runsuffix39");
+    </script>
+
+    <hr>
+
+    <h4 id="title40">40. Create a responsive button with different hover animations per device.</h4>
+    <button id="btnsuffix40">Responsive Button</button>
+
+    <script>
+        const btn40 = document.getElementById("btnsuffix40");
+
+        function applyHoverAnimation() {
+            if (window.innerWidth <= 600) {
+                // Mobile: rotate on hover
+                btn40.onmouseenter = () => btn40.style.transform = "rotate(10deg)";
+                btn40.onmouseleave = () => btn40.style.transform = "rotate(0deg)";
+            } else {
+                // Desktop: scale on hover
+                btn40.onmouseenter = () => btn40.style.transform = "scale(1.2)";
+                btn40.onmouseleave = () => btn40.style.transform = "scale(1)";
+            }
+        }
+
+        // Apply initially
+        applyHoverAnimation();
+
+        // Re-apply on window resize
+        window.addEventListener("resize", applyHoverAnimation);
+    </script>
+
+    <!-- Task-41 -->
+    <h4 id="title41">41. Animate height changes when layout switches between breakpoints.</h4>
+    <div id="heightsuffix41"></div>
+
+    <hr>
+
+    <!-- Task-42 -->
+    <h4 id="title42">42. Create a responsive modal with animated open/close effect.</h4>
+    <!-- Trigger -->
+
+    <button class="open-btn42" onclick="openModal42()">Open Modal</button>
+
+    <!-- Modal -->
+    <div class="modal-overlay42" id="modalOverlay42">
+        <div class="modal42">
+            <button class="close-btn42" onclick="closeModal42()">✖</button>
+            <h2 class="title42">Animated Modal</h2>
+            <p class="desc42">
+                This is a responsive modal with smooth open and close animation.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const overlay42 = document.getElementById("modalOverlay42");
+
+        function openModal42() {
+            overlay42.classList.add("active42");
+        }
+
+        function closeModal42() {
+            overlay42.classList.remove("active42");
+        }
+
+        /* Close when clicking outside modal */
+        overlay42.addEventListener("click", function (e) {
+            if (e.target === overlay42) {
+                closeModal42();
+            }
+        });
+
+        /* Close with ESC key */
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeModal42();
+            }
+        });
+    </script>
+    <hr>
+
+    <!-- Task-43 -->
+    <h4 id="title43">43. Change animation timing function using media queries.</h4>
+    <div id="timingsuffix43"></div>
+
+    <script>
+        document.getElementById("timingsuffix43").classList.add("runsuffix43");
+    </script>
+
+    <hr>
+
+    <!-- Task-44 -->
+    <h4 id="title44">44. Create a responsive footer with animated links.</h4>
+
+    <footer class="footer44">
+        <div class="footer-container44">
+
+            <div class="footer-section44">
+                <h3 class="footer-title44">Company</h3>
+                <ul class="footer-links44">
+                    <li><a href="#" class="footer-link44">About Us</a></li>
+                    <li><a href="#" class="footer-link44">Careers</a></li>
+                    <li><a href="#" class="footer-link44">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section44">
+                <h3 class="footer-title44">Support</h3>
+                <ul class="footer-links44">
+                    <li><a href="#" class="footer-link44">Help Center</a></li>
+                    <li><a href="#" class="footer-link44">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link44">Terms</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section44">
+                <h3 class="footer-title44">Follow</h3>
+                <ul class="footer-links44">
+                    <li><a href="#" class="footer-link44">Instagram</a></li>
+                    <li><a href="#" class="footer-link44">Twitter</a></li>
+                    <li><a href="#" class="footer-link44">LinkedIn</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom44">
+            © 2026 All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        /* JS animation when footer loads */
+        document.querySelectorAll(".footer-link44").forEach((link, index) => {
+            link.style.opacity = "0";
+            link.style.transform = "translateY(10px)";
+
+            setTimeout(() => {
+                link.style.transition = "0.4s ease";
+                link.style.opacity = "1";
+                link.style.transform = "translateY(0)";
+            }, index * 120);
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-45 -->
+    <h4 id="title45">45. Animate menu items differently based on screen size.</h4>
+
+    <div class="menu45">
+        <div class="menu-item45">Home</div>
+        <div class="menu-item45">About</div>
+        <div class="menu-item45">Services</div>
+    </div>
+
+    <script>
+        const menuItems45 = document.querySelectorAll(".menu-item45");
+        const isMobile45 = window.innerWidth <= 768;
+
+        menuItems45.forEach((item, index) => {
+            item.style.transition = "0.5s ease";
+            item.style.transform = isMobile45
+                ? "translateX(-30px)"
+                : "translateY(-30px)";
+
+            setTimeout(() => {
+                item.style.opacity = "1";
+                item.style.transform = "translate(0)";
+            }, index * 150);
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-46 -->
+    <h4 id="title46">46. Create a responsive section where animations trigger on scroll.</h4>
+    <div class="section46">
+        <div class="box46"></div>
+    </div>
+
+    <script>
+        const box46 = document.querySelector(".box46");
+
+        window.addEventListener("scroll", () => {
+            const boxTop = box46.getBoundingClientRect().top;
+            const trigger46 = window.innerHeight - 100;
+
+            if (boxTop < trigger46) {
+                box46.style.opacity = "1";
+                box46.style.transform = "scale(1)";
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-47 -->
+    <h4 id="title47">47. Combine transition and keyframes in the same layout.</h4>
+
+    <div class="card47">Transition + Keyframes</div>
+
+    <script>
+        const card47 = document.querySelector(".card47");
+
+        /* JS-triggered keyframe animation */
+        card47.animate(
+            [
+                { opacity: 0, transform: "translateY(30px)" },
+                { opacity: 1, transform: "translateY(0)" }
+            ],
+            {
+                duration: 800,
+                easing: "ease-out",
+                fill: "forwards"
+            }
+        );
+
+        /* JS hover transition */
+        card47.addEventListener("mouseenter", () => {
+            card47.style.transform = "scale(1.05)";
+            card47.style.background = "#555";
+        });
+
+        card47.addEventListener("mouseleave", () => {
+            card47.style.transform = "scale(1)";
+            card47.style.background = "#333";
+        });
+    </script>
+
+    <hr>
+
+    <!-- Task-48 -->
+    <h4 id="title48">48. Create a responsive dashboard layout with animated cards.</h4>
+    <div class="dashboard48">
+        <div class="card48">Users</div>
+        <div class="card48">Sales</div>
+        <div class="card48">Revenue</div>
+        <div class="card48">Orders</div>
+    </div>
+
+    <script>
+        const cards48 = document.querySelectorAll(".card48");
+
+        cards48.forEach((card, index) => {
+            card.style.transition = "0.5s ease";
+
+            setTimeout(() => {
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+            }, index * 200);
+        });
+    </script>
+    <hr>
+
+    <!-- Task-49 -->
+    <h4 id="title49">49. Create a page where animations are enabled only on desktop.</h4>
+    <div id="desktoponlysuffix49"></div>
+
+    <script>
+        document.getElementById("desktoponlysuffix49").classList.add("runsuffix49");
+    </script>
+
+    <hr>
+
+    <!-- Task-50 -->
+    <h4 id="title50">50. Build a fully responsive page with adaptive animations for all screen sizes.</h4>
+    <div id="adaptivesuffix50">
+        <div class="adaptiveItemsuffix50">Item 1</div>
+        <div class="adaptiveItemsuffix50">Item 2</div>
+        <div class="adaptiveItemsuffix50">Item 3</div>
+    </div>
+
+    <script>
+        document.querySelectorAll(".adaptiveItemsuffix50").forEach(item => item.classList.add("runsuffix50"));
+    </script>
+
+
+
+
+
+
+
+
+
+    <!-- Task-1 -->
+    <h4></h4>
+
+
+    <hr>
+
+</body>
+
+</html>
